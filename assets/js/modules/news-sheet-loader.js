@@ -1,12 +1,12 @@
 /**
- * Gesid Halal Center - Google Sheets News Loader
+ * Gesid Halal Indonesia - Google Sheets News Loader
  * Hydrates index.html, berita.html, and detail-berita.html from the `berita` tab.
  */
 
 (function () {
   const NEWS_CSV_URL =
     'https://docs.google.com/spreadsheets/d/e/2PACX-1vT2JzUgzPHeADkiRBmnSjsVcUlueYyEssZ82CZ_Nk-SJQ15Z_TGslqGSFzUnZ8TN_uZ4umJXq2yJylB/pub?gid=677283694&single=true&output=csv';
-  const CACHE_KEY = 'gesid_news_sheet_v2';
+  const CACHE_KEY = 'gesid_news_sheet_v3';
 
   const MONTH_MAP = {
     jan: 0, januari: 0,
@@ -96,7 +96,7 @@
         readTime: r.waktu_baca || '3 menit baca',
         author: {
           name: r.penulis || 'Tim Redaksi Gesid',
-          role: r.peran_penulis || 'Tim Redaksi Gesid Halal Center',
+          role: r.peran_penulis || 'Tim Redaksi Gesid Halal Indonesia',
           avatar: 'assets/images/logo-emblem.webp'
         },
         image: img.isEmpty ? core.FALLBACK_IMAGE : img.primary,
@@ -134,7 +134,7 @@
             <img src="${esc(item.image)}"
               alt="${esc(item.title)}"
               class="w-full h-full object-cover"
-              loading="lazy"
+              loading="lazy" decoding="async" referrerpolicy="no-referrer"
               onerror="${core.buildImageOnError(item.imageFallback)}">
           </div>
           <p class="text-xs font-semibold text-[#c89020] mb-1.5">${esc(item.categoryLabel)}</p>
@@ -160,7 +160,7 @@
               <img src="${esc(item.image)}"
                 alt="${esc(item.title)}"
                 class="w-full h-full object-cover"
-                loading="lazy"
+                loading="lazy" decoding="async" referrerpolicy="no-referrer"
                 onerror="${core.buildImageOnError(item.imageFallback)}">
             </div>
             <p class="text-xs font-semibold text-[#c89020] mb-1.5">${esc(item.categoryLabel)}</p>

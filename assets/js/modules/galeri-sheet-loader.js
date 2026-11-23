@@ -1,12 +1,12 @@
 /**
- * Gesid Halal Center - Google Sheets Galeri & Beranda Carousel Loader
+ * Gesid Halal Indonesia - Google Sheets Galeri & Beranda Carousel Loader
  * Hydrates galeri.html (bagian=kantor, aktivitas) and index.html (bagian=beranda).
  */
 
 (function () {
   const GALERI_CSV_URL =
     'https://docs.google.com/spreadsheets/d/e/2PACX-1vT2JzUgzPHeADkiRBmnSjsVcUlueYyEssZ82CZ_Nk-SJQ15Z_TGslqGSFzUnZ8TN_uZ4umJXq2yJylB/pub?gid=1929918079&single=true&output=csv';
-  const CACHE_KEY = 'gesid_galeri_sheet_v1';
+  const CACHE_KEY = 'gesid_galeri_sheet_v2';
 
   function buildPortfolioCard(item, extraWrapClass, isRevealed) {
     const core = window.GesidSheetCore;
@@ -22,7 +22,7 @@
             <img src="${esc(item.image)}"
               alt="${esc(item.judul)}"
               class="w-full h-full object-cover"
-              loading="lazy" decoding="async"
+              loading="lazy" decoding="async" referrerpolicy="no-referrer"
               onerror="${core.buildImageOnError(item.imageFallback)}">
             <span class="absolute top-3 left-3 px-2.5 py-1 bg-slate-900/80 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider rounded-md shadow-xs border border-white/10">
               ${esc(item.kategori)}
@@ -62,7 +62,7 @@
         bagian,
         kategori: r.kategori || 'Dokumentasi',
         judul,
-        lokasi: r.lokasi_atau_ket || 'Gesid Halal Center',
+        lokasi: r.lokasi_atau_ket || 'Gesid Halal Indonesia',
         ikon: core.isSafeIconClass(r.ikon),
         image: img.isEmpty ? core.FALLBACK_IMAGE : img.primary,
         imageFallback: img.fallback,
@@ -122,7 +122,7 @@
         <i class="fa-solid fa-xmark"></i>
       </button>
       <div style="max-width:1000px;width:100%;display:flex;flex-direction:column;align-items:center;" data-lightbox-content>
-        <img id="galeriLightboxImg" src="" alt=""
+        <img id="galeriLightboxImg" src="" alt="" referrerpolicy="no-referrer" decoding="async"
           style="max-height:82vh;max-width:92vw;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);background:#0f172a;">
         <div style="margin-top:12px;text-align:center;max-width:640px;padding:0 8px;">
           <p id="galeriLightboxTitle" style="color:#fff;font-weight:700;font-size:15px;line-height:1.4;margin:0;"></p>

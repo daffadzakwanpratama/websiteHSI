@@ -1,5 +1,5 @@
 /**
- * Gesid Halal Center - Main Application Entry Point
+ * Gesid Halal Indonesia - Main Application Entry Point
  * Initializes all active client-side modules.
  */
 

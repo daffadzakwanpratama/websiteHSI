@@ -1,12 +1,12 @@
 /**
- * Gesid Halal Center - Google Sheets Tim & Struktur Organisasi Loader
+ * Gesid Halal Indonesia - Google Sheets Tim & Struktur Organisasi Loader
  * Hydrates struktur-tim.html from the `tim` tab.
  */
 
 (function () {
   const TIM_CSV_URL =
     'https://docs.google.com/spreadsheets/d/e/2PACX-1vT2JzUgzPHeADkiRBmnSjsVcUlueYyEssZ82CZ_Nk-SJQ15Z_TGslqGSFzUnZ8TN_uZ4umJXq2yJylB/pub?gid=603509023&single=true&output=csv';
-  const CACHE_KEY = 'gesid_tim_sheet_v2';
+  const CACHE_KEY = 'gesid_tim_sheet_v3';
 
   const DEFAULT_AVATAR_SVG =
     "<svg viewBox='0 0 64 64'><circle cx='32' cy='24' r='12'/><path d='M12 58c0-11 9-19 20-19s20 8 20 19'/></svg>";
@@ -18,11 +18,14 @@
 
     if (item.image) {
       const fb = esc(item.imageFallback || '');
+      const direct = esc(item.imageDirect || '');
       return `
-        <div class="${photoClass}">
-          <img src="${esc(item.image)}" alt="${esc(item.nama)}" loading="lazy"
-            style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:9999px;display:block;"
-            onerror="if(!this.dataset.fb1 && '${fb}'){this.dataset.fb1='1';this.src='${fb}';}else{this.style.display='none';}">
+        <div class="${photoClass}" style="position:relative;overflow:hidden;">
+          ${DEFAULT_AVATAR_SVG}
+          <img src="${esc(item.image)}" alt="" referrerpolicy="no-referrer" decoding="async"
+            style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:9999px;display:block;opacity:0;transition:opacity 0.2s ease;"
+            onload="this.style.opacity='1';"
+            onerror="if(!this.dataset.fb1 && '${fb}'){this.dataset.fb1='1';this.src='${fb}';}else if(!this.dataset.fb2 && '${direct}'){this.dataset.fb2='1';this.src='${direct}';}else{this.remove();}">
         </div>
       `;
     }
@@ -56,7 +59,7 @@
       if (!nama || !kelompok) return;
       if (core.hasSpam(`${nama} ${r.jabatan || ''} ${r.keterangan || ''}`)) return;
 
-      const img = core.resolveImageUrl(r.foto);
+      const img = core.resolveImageUrl(r.foto, '', 320);
       members.push({
         id: parseInt(r.id, 10) || idx + 1,
         kelompok,
@@ -65,6 +68,7 @@
         keterangan: r.keterangan || '',
         image: img.isEmpty ? '' : img.primary,
         imageFallback: img.isEmpty ? '' : img.fallback,
+        imageDirect: img.isEmpty ? '' : img.directUrl,
         urutan: parseInt(r.urutan, 10) || idx + 1
       });
     });

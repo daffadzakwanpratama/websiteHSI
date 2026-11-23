@@ -86,9 +86,9 @@
       setText('breadcrumbCurrent', 'Layanan tidak ditemukan');
       setText('serviceLabel', 'Katalog Layanan');
       setText('serviceTitle', 'Layanan tidak ditemukan');
-      setText('serviceHeroDescription', 'Silakan kembali ke halaman Layanan untuk melihat daftar layanan resmi LPH GESID Halal Center.');
+      setText('serviceHeroDescription', 'Silakan kembali ke halaman Layanan untuk melihat daftar layanan resmi LPH GESID Halal Indonesia.');
       dynamicContent.replaceChildren(cloneTemplate('serviceNotFoundTemplate'));
-      document.title = 'Layanan tidak ditemukan — Gesid Halal Center';
+      document.title = 'Layanan tidak ditemukan — Gesid Halal Indonesia';
       return;
     }
 
@@ -148,7 +148,7 @@
 
     dynamicContent.replaceChildren(detail);
 
-    document.title = `${service.title} — Gesid Halal Center`;
+    document.title = `${service.title} — Gesid Halal Indonesia`;
     const descriptionMeta = document.querySelector('meta[name="description"]');
     if (descriptionMeta) descriptionMeta.content = service.shortDesc;
     const canonical = document.querySelector('link[rel="canonical"]');
@@ -157,7 +157,7 @@
       canonical.setAttribute('href', serviceUrl);
       document.querySelector('meta[property="og:url"]')?.setAttribute('content', serviceUrl);
     }
-    document.querySelector('meta[property="og:title"]')?.setAttribute('content', `${service.title} — Gesid Halal Center`);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', `${service.title} — Gesid Halal Indonesia`);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', service.shortDesc);
   }
 

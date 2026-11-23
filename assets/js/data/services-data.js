@@ -1,5 +1,5 @@
 /**
- * Gesid Halal Center - Service Catalog Data
+ * Gesid Halal Indonesia - Service Catalog Data
  * Bahasa natural, ringkas, dan mudah dipahami oleh pelaku usaha.
  */
 

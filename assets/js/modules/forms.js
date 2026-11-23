@@ -14,11 +14,11 @@
   const FORMS = {
     contactForm: {
       successId: 'contactSuccess',
-      heading: 'Halo Gesid Halal Center, saya ingin berkonsultasi.'
+      heading: 'Halo Gesid Halal Indonesia, saya ingin berkonsultasi.'
     },
     consultForm: {
       successId: 'formSuccess',
-      heading: 'Halo Gesid Halal Center, saya ingin konsultasi layanan halal.'
+      heading: 'Halo Gesid Halal Indonesia, saya ingin konsultasi layanan halal.'
     }
   };
 

@@ -1,5 +1,5 @@
 /**
- * Gesid Halal Center — Security Utilities Module
+ * Gesid Halal Indonesia — Security Utilities Module
  * Client-side XSS protection & safe DOM helpers
  */
 
@@ -109,7 +109,7 @@
   // ── 6. BLOKIR KLIK KANAN & SELECTION PADA LOGO/GAMBAR (Opsional) ──────────
   // Hanya pada gambar asset brand — bukan konten artikel
   document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('img.brand-logo, img[alt="Gesid Halal Center"]').forEach(img => {
+    document.querySelectorAll('img.brand-logo, img[alt="Gesid Halal Indonesia"]').forEach(img => {
       img.addEventListener('contextmenu', function (e) { e.preventDefault(); });
       img.setAttribute('draggable', 'false');
     });

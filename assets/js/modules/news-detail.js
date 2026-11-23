@@ -1,5 +1,5 @@
 /**
- * Gesid Halal Center - News Detail Module
+ * Gesid Halal Indonesia - News Detail Module
  * Dynamically renders article content from URL query param `id` using `window.NEWS_DATA`.
  */
 
@@ -25,7 +25,7 @@
     const currentIndex = newsList.findIndex(item => item.id === currentId);
 
     // Update document title, meta description, and canonical/social URLs per article
-    document.title = `${article.title} — Gesid Halal Center`;
+    document.title = `${article.title} — Gesid Halal Indonesia`;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc && article.summary) {
       metaDesc.setAttribute('content', article.summary);
@@ -118,6 +118,8 @@
     if (articleImage && article.image) {
       articleImage.removeAttribute('srcset');
       articleImage.removeAttribute('sizes');
+      articleImage.referrerPolicy = 'no-referrer';
+      articleImage.decoding = 'async';
       articleImage.onload = applyAdaptiveImageLayout;
       articleImage.src = article.image;
       articleImage.alt = article.title;

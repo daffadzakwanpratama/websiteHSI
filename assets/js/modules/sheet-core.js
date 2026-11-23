@@ -1,5 +1,5 @@
 /**
- * Gesid Halal Center - Shared Google Sheets CSV Core Helper
+ * Gesid Halal Indonesia - Shared Google Sheets CSV Core Helper
  * Provides RFC-4180 CSV parsing, Google Drive image resolution,
  * anti-spam/anti-XSS sanitization, and stale-while-revalidate caching.
  */
@@ -69,11 +69,12 @@
     }
   }
 
-  function resolveImageUrl(rawUrl, defaultFallback) {
+  function resolveImageUrl(rawUrl, defaultFallback, width) {
     const fallbackFinal = defaultFallback || FALLBACK_IMAGE;
     const url = String(rawUrl || '').trim();
+    const targetWidth = parseInt(width, 10) > 0 ? parseInt(width, 10) : 800;
     if (!url) {
-      return { primary: '', fallback: fallbackFinal, isEmpty: true };
+      return { primary: '', fallback: fallbackFinal, directUrl: '', fullPrimary: '', isEmpty: true };
     }
 
     let driveId = null;
@@ -87,17 +88,31 @@
 
     if (driveId) {
       return {
-        primary: `https://lh3.googleusercontent.com/d/${driveId}=w1200`,
-        fallback: `https://drive.google.com/thumbnail?id=${driveId}&sz=w1200`,
+        primary: `https://lh3.googleusercontent.com/d/${driveId}=w${targetWidth}`,
+        fallback: `https://drive.google.com/thumbnail?id=${driveId}&sz=w${targetWidth}`,
+        directUrl: `https://drive.google.com/uc?export=view&id=${driveId}`,
+        fullPrimary: `https://lh3.googleusercontent.com/d/${driveId}=w1200`,
         isEmpty: false
       };
     }
 
     if (!isSafeImagePath(url)) {
-      return { primary: fallbackFinal, fallback: fallbackFinal, isEmpty: false };
+      return {
+        primary: fallbackFinal,
+        fallback: fallbackFinal,
+        directUrl: fallbackFinal,
+        fullPrimary: fallbackFinal,
+        isEmpty: false
+      };
     }
 
-    return { primary: url, fallback: fallbackFinal, isEmpty: false };
+    return {
+      primary: url,
+      fallback: fallbackFinal,
+      directUrl: fallbackFinal,
+      fullPrimary: url,
+      isEmpty: false
+    };
   }
 
   function buildImageOnError(fallbackUrl, finalUrl) {

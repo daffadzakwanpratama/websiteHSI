@@ -1,6 +1,6 @@
 /* 
   =============================================================================
-  GESID HALAL CENTER — DESIGN SYSTEM & CUSTOM STYLESHEET
+  GESID HALAL INDONESIA — DESIGN SYSTEM & CUSTOM STYLESHEET
   =============================================================================
   TABLE OF CONTENTS:
   -----------------------------------------------------------------------------
@@ -219,17 +219,17 @@ h4 {
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
 }
 
-.site-header.site-header--hero:not(.is-scrolled) a[aria-label="Gesid Halal Center"] > div > span {
+.site-header.site-header--hero:not(.is-scrolled) a[aria-label="Gesid Halal Indonesia"] > div > span {
   color: #fbbf24 !important;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
 }
 
-.site-header.site-header--hero:not(.is-scrolled) a[aria-label="Gesid Halal Center"] > div > div > span:not(.flex-1) {
+.site-header.site-header--hero:not(.is-scrolled) a[aria-label="Gesid Halal Indonesia"] > div > div > span:not(.flex-1) {
   color: rgba(255, 255, 255, 0.92) !important;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
 
-.site-header.site-header--hero:not(.is-scrolled) a[aria-label="Gesid Halal Center"] > div > div > span.flex-1 {
+.site-header.site-header--hero:not(.is-scrolled) a[aria-label="Gesid Halal Indonesia"] > div > div > span.flex-1 {
   background-color: rgba(251, 191, 36, 0.85) !important;
 }
 

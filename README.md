@@ -1,6 +1,6 @@
-# Gesid Halal Center (LPH Gesid Halal Center) — Website Documentation & Architecture Guide
+# Gesid Halal Indonesia (LPH Gesid Halal Indonesia) — Website Documentation & Architecture Guide
 
-Dokumentasi arsitektur kode dan panduan *maintenance* website resmi **Gesid Halal Center (PT Gesid Halal Center)**.  
+Dokumentasi arsitektur kode dan panduan *maintenance* website resmi **Gesid Halal Indonesia (PT Gesid Halal Indonesia)**.  
 Dibuat agar terstruktur, mudah dirawat oleh developer, dan mudah dipahami oleh sistem AI coding assistant.
 
 ---
@@ -57,7 +57,7 @@ gesid-web/
         ├── hero/                 # Gambar WebP untuk Hero Banner
         ├── berita/               # Gambar WebP khusus Artikel Berita
         ├── photos/               # Gambar Ilustrasi & Dokumentasi Responsive WebP
-        └── logo-emblem.webp      # Asset logo resmi Gesid Halal Center
+        └── logo-emblem.webp      # Asset logo resmi Gesid Halal Indonesia
 ```
 
 ---
