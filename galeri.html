@@ -269,57 +269,12 @@
           </p>
         </div>
 
-        <!-- Grid 3 Kolom Kegiatan Lapangan (Gaya Portofolio Bersih) -->
+        <!-- Grid Kegiatan Lapangan (Diisi otomatis dari Google Sheets tab galeri, bagian=aktivitas) -->
         <div data-stagger="100" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-          <!-- Aktivitas 1: Konsolidasi DPD RI -->
-          <div
-            class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs hover:border-[#c89020] transition-colors duration-200 flex flex-col">
-            <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-              <img src="assets/images/lph/lph-dpd-ri.webp"
-                alt="Sinergi Ekosistem Halal di Gedung DPD RI"
-                class="w-full h-full object-cover"
-                loading="lazy" decoding="async">
-              <span
-                class="absolute top-3 left-3 px-2.5 py-1 bg-slate-900/80 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider rounded-md shadow-xs border border-white/10">
-                Konsolidasi Nasional
-              </span>
-            </div>
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-              <h3 class="text-[15px] sm:text-base font-bold text-slate-900 group-hover:text-[#c89020] transition-colors leading-snug line-clamp-2">
-                Sinergi Ekosistem Halal di Gedung DPD RI
-              </h3>
-              <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center text-xs text-slate-500 font-medium gap-1.5">
-                <i class="fa-solid fa-landmark text-[#c89020] text-[11px] shrink-0"></i>
-                <span class="truncate">Gedung DPD RI, Jakarta</span>
-              </div>
-            </div>
+          <div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-8 sm:p-10 text-center">
+            <p class="text-sm font-semibold text-slate-700">Dokumentasi kegiatan akan segera ditampilkan.</p>
+            <p class="text-xs text-slate-500 mt-1">Foto dokumentasi kegiatan dapat ditambahkan langsung melalui Google Sheets (tab <code>galeri</code>, bagian <code>aktivitas</code>).</p>
           </div>
-
-          <!-- Aktivitas 2: Penyerahan Sertifikat Halal Lhokseumawe -->
-          <div
-            class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs hover:border-[#c89020] transition-colors duration-200 flex flex-col">
-            <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative">
-              <img src="assets/images/berita/penyerahan-sh-lhokseumawe.webp"
-                alt="Penyerahan Sertifikat Halal UMKM di Lhokseumawe"
-                class="w-full h-full object-cover"
-                loading="lazy" decoding="async">
-              <span
-                class="absolute top-3 left-3 px-2.5 py-1 bg-slate-900/80 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider rounded-md shadow-xs border border-white/10">
-                Pendampingan Daerah
-              </span>
-            </div>
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-              <h3 class="text-[15px] sm:text-base font-bold text-slate-900 group-hover:text-[#c89020] transition-colors leading-snug line-clamp-2">
-                Penyerahan Sertifikat Halal UMKM
-              </h3>
-              <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center text-xs text-slate-500 font-medium gap-1.5">
-                <i class="fa-solid fa-certificate text-[#c89020] text-[11px] shrink-0"></i>
-                <span class="truncate">Lhokseumawe, Aceh</span>
-              </div>
-            </div>
-          </div>
-
         </div>
 
       </div>
@@ -459,8 +414,8 @@
   <script src="assets/js/modules/navigation.js"></script>
   <script src="assets/js/modules/scroll-animations.js"></script>
   <script src="assets/js/modules/security.js"></script>
-  <script src="assets/js/modules/sheet-core.js"></script>
-  <script src="assets/js/modules/galeri-sheet-loader.js"></script>
+  <script src="assets/js/modules/sheet-core.js?v=2"></script>
+  <script src="assets/js/modules/galeri-sheet-loader.js?v=2"></script>
   <script src="assets/js/modules/analytics.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
