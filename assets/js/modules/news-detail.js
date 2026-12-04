@@ -120,19 +120,24 @@
       articleImage.removeAttribute('sizes');
       articleImage.referrerPolicy = 'no-referrer';
       articleImage.decoding = 'async';
-      articleImage.onload = applyAdaptiveImageLayout;
+      articleImage.classList.add('gesid-img-fade');
+      articleImage.classList.remove('is-loaded');
+      if (imageFrame) imageFrame.classList.add('gesid-img-skeleton');
+
+      articleImage.onload = function () {
+        applyAdaptiveImageLayout();
+        if (window.GesidSheetCore) window.GesidSheetCore.handleImageLoad(articleImage);
+        else articleImage.classList.add('is-loaded');
+      };
+      articleImage.onerror = function () {
+        if (window.GesidSheetCore) {
+          window.GesidSheetCore.handleImageError(articleImage, article.imageFallback || '', article.imageDirect || '');
+        }
+      };
       articleImage.src = article.image;
       articleImage.alt = article.title;
       if (articleImage.complete && articleImage.naturalWidth > 0) {
-        applyAdaptiveImageLayout();
-      }
-      if (article.imageFallback) {
-        articleImage.onerror = function () {
-          if (!this.dataset.fb1) {
-            this.dataset.fb1 = '1';
-            this.src = article.imageFallback;
-          }
-        };
+        articleImage.onload();
       }
     }
     setText('articleCaption', article.caption || article.title);

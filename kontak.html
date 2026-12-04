@@ -381,15 +381,39 @@
                   <select id="layanan" name="layanan" required
                     class="w-full px-4 py-2.5 text-[14.5px] border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c89020] focus:border-transparent transition bg-white text-slate-700">
                     <option value="" disabled selected>Pilih jenis layanan...</option>
-                    <option value="pemeriksaan">Pemeriksaan & Pengujian Halal (Audit LPH)</option>
-                    <option value="pendampingan">Pendampingan Proses Produk Halal (PPH)</option>
-                    <option value="sjph">Konsultasi & Penyusunan Manual SJPH</option>
-                    <option value="pelatihan">Pelatihan & Kompetensi Penyelia Halal</option>
-                    <option value="lainnya">Lainnya / Pertanyaan Umum</option>
+                    <option value="pemeriksaan">Pemeriksaan Kehalalan Produk &amp; Jasa</option>
+                    <option value="pengujian">Pengujian Laboratorium</option>
+                    <option value="pendampingan">Pendampingan Pendaftaran Halal (P3H)</option>
+                    <option value="bimtek">Sosialisasi &amp; Pelatihan Halal (SJPH)</option>
+                    <option value="lainnya">Lainnya / Konsultasi Umum</option>
                   </select>
                 </div>
 
                 <div>
+                  <label class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1" for="kategori">Kategori Produk / Jasa</label>
+                  <select id="kategori" name="kategori"
+                    class="w-full px-4 py-2.5 text-[14.5px] border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c89020] focus:border-transparent transition bg-white text-slate-700 mb-4">
+                    <option value="" selected>Pilih kategori produk / jasa (opsional)...</option>
+                    <optgroup label="Kategori Produk (8)">
+                      <option value="Makanan">Makanan (Pangan &amp; Olahan)</option>
+                      <option value="Minuman">Minuman (Kemasan &amp; Seduhan)</option>
+                      <option value="Obat">Obat (Farmasi &amp; Suplemen)</option>
+                      <option value="Kosmetik">Kosmetik (Skincare &amp; Rias)</option>
+                      <option value="Produk Kimiawi">Produk Kimiawi (Aditif &amp; Bahan Kimia)</option>
+                      <option value="Produk Biologi">Produk Biologi (Enzim &amp; Kultur)</option>
+                      <option value="Produk Rekayasa Genetik">Produk Rekayasa Genetik (Bioteknologi &amp; GMO)</option>
+                      <option value="Barang Gunaan">Barang Gunaan (Sandang &amp; Peralatan)</option>
+                    </optgroup>
+                    <optgroup label="Kategori Jasa (7)">
+                      <option value="Jasa Penyembelihan">Jasa Penyembelihan (RPH &amp; Unggas)</option>
+                      <option value="Jasa Pengolahan">Jasa Pengolahan (Produksi &amp; Maklon)</option>
+                      <option value="Jasa Penyimpanan">Jasa Penyimpanan (Gudang &amp; Cold Storage)</option>
+                      <option value="Jasa Pengemasan">Jasa Pengemasan (Repacking &amp; Kemasan)</option>
+                      <option value="Jasa Pendistribusian">Jasa Pendistribusian (Logistik &amp; Armada)</option>
+                      <option value="Jasa Penjualan">Jasa Penjualan (Ritel &amp; Swalayan)</option>
+                      <option value="Jasa Penyajian">Jasa Penyajian (Restoran &amp; Katering)</option>
+                    </optgroup>
+                  </select>
                   <label class="block text-xs sm:text-[13px] font-bold text-slate-700 mb-1" for="pesan">Pesan / Detail
                     Kebutuhan <span class="text-red-500">*</span></label>
                   <textarea id="pesan" name="pesan" rows="4" required

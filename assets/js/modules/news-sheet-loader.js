@@ -101,6 +101,7 @@
         },
         image: img.isEmpty ? core.FALLBACK_IMAGE : img.primary,
         imageFallback: img.fallback,
+        imageDirect: img.directUrl || '',
         caption: r.caption || title,
         summary,
         content: contentHtml,
@@ -130,12 +131,13 @@
       .slice(0, 3)
       .map(item => `
         <a href="detail-berita.html?id=${item.id}" class="group block">
-          <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 mb-3.5">
+          <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 mb-3.5 gesid-img-skeleton">
             <img src="${esc(item.image)}"
               alt="${esc(item.title)}"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover gesid-img-fade"
               loading="lazy" decoding="async" referrerpolicy="no-referrer"
-              onerror="${core.buildImageOnError(item.imageFallback)}">
+              onload="${core.buildImageOnLoad()}"
+              onerror="${core.buildImageOnError(item.imageFallback, item.imageDirect)}">
           </div>
           <p class="text-xs font-semibold text-[#c89020] mb-1.5">${esc(item.categoryLabel)}</p>
           <h3 class="text-[15px] sm:text-base font-bold text-slate-900 group-hover:text-[#c89020] transition-colors leading-snug line-clamp-2">
@@ -156,12 +158,13 @@
       .map(item => `
         <article class="article-card" data-kategori="${esc(item.category)}" data-title="${esc(item.title.toLowerCase())}">
           <a href="detail-berita.html?id=${item.id}" class="group block">
-            <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 mb-3.5">
+            <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 mb-3.5 gesid-img-skeleton">
               <img src="${esc(item.image)}"
                 alt="${esc(item.title)}"
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover gesid-img-fade"
                 loading="lazy" decoding="async" referrerpolicy="no-referrer"
-                onerror="${core.buildImageOnError(item.imageFallback)}">
+                onload="${core.buildImageOnLoad()}"
+                onerror="${core.buildImageOnError(item.imageFallback, item.imageDirect)}">
             </div>
             <p class="text-xs font-semibold text-[#c89020] mb-1.5">${esc(item.categoryLabel)}</p>
             <h3 class="text-[15px] sm:text-base font-bold text-slate-900 group-hover:text-[#c89020] transition-colors leading-snug line-clamp-2">
@@ -177,8 +180,14 @@
     }
   }
 
+  let lastNewsSignature = '';
+
   function applyNewsData(newsList) {
     if (!Array.isArray(newsList) || newsList.length === 0) return;
+    const signature = newsList.map(n => `${n.id}|${n.title}|${n.image}|${n.category}`).join(';;');
+    if (signature === lastNewsSignature) return;
+    lastNewsSignature = signature;
+
     window.NEWS_DATA = newsList;
 
     const runRender = () => {

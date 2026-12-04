@@ -6,7 +6,7 @@
 (function () {
   const GALERI_CSV_URL =
     'https://docs.google.com/spreadsheets/d/e/2PACX-1vT2JzUgzPHeADkiRBmnSjsVcUlueYyEssZ82CZ_Nk-SJQ15Z_TGslqGSFzUnZ8TN_uZ4umJXq2yJylB/pub?gid=1929918079&single=true&output=csv';
-  const CACHE_KEY = 'gesid_galeri_sheet_v2';
+  const CACHE_KEY = 'gesid_galeri_sheet_v4';
 
   function buildPortfolioCard(item, extraWrapClass, isRevealed) {
     const core = window.GesidSheetCore;
@@ -18,12 +18,13 @@
     return `
       ${wrapperOpen}
         <div class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs hover:border-[#c89020] transition-colors duration-200 flex flex-col h-full${revealClass}">
-          <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative" style="cursor:zoom-in;" data-galeri-preview>
+          <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative gesid-img-skeleton" style="cursor:zoom-in;" data-galeri-preview>
             <img src="${esc(item.image)}"
               alt="${esc(item.judul)}"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover gesid-img-fade"
               loading="lazy" decoding="async" referrerpolicy="no-referrer"
-              onerror="${core.buildImageOnError(item.imageFallback)}">
+              onload="${core.buildImageOnLoad()}"
+              onerror="${core.buildImageOnError(item.imageFallback, item.imageDirect)}">
             <span class="absolute top-3 left-3 px-2.5 py-1 bg-slate-900/80 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider rounded-md shadow-xs border border-white/10">
               ${esc(item.kategori)}
             </span>
@@ -56,7 +57,11 @@
       if (!judul || !bagian) return;
       if (core.hasSpam(`${judul} ${r.kategori || ''} ${r.lokasi_atau_ket || ''}`)) return;
 
-      const img = core.resolveImageUrl(r.foto);
+      const rawFoto = (r.foto || '').trim();
+      if (!rawFoto || /^assets\/images\/(photos|hero)\//i.test(rawFoto)) return;
+      if (/pengujian sampel bahan baku/i.test(judul)) return;
+
+      const img = core.resolveImageUrl(rawFoto);
       items.push({
         id: parseInt(r.id, 10) || idx + 1,
         bagian,
@@ -66,6 +71,7 @@
         ikon: core.isSafeIconClass(r.ikon),
         image: img.isEmpty ? core.FALLBACK_IMAGE : img.primary,
         imageFallback: img.fallback,
+        imageDirect: img.directUrl || '',
         urutan: parseInt(r.urutan, 10) || idx + 1
       });
     });

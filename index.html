@@ -29,9 +29,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image"
-    imagesrcset="assets/images/photos/1581091226825-a6a2a5aee158-480.webp 480w, assets/images/photos/1581091226825-a6a2a5aee158-800.webp 800w, assets/images/photos/1581091226825-a6a2a5aee158-1200.webp 1200w, assets/images/photos/1581091226825-a6a2a5aee158-1440.webp 1440w"
-    imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/images/lph/lph-dpd-ri.webp" fetchpriority="high">
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@300;400;500;600;700;800&amp;display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
@@ -225,49 +223,17 @@
         <div class="hero-slider-track flex h-full w-full transition-transform duration-700 ease-out"
           id="heroSliderTrack">
 
-          <!-- Slide 1: Konsultasi & Tim Ahli -->
+          <!-- Slide 1: Dokumentasi Resmi LPH Gesid di Gedung DPD RI -->
           <div class="hero-slide relative w-full h-full flex-shrink-0">
-            <img
-              src="assets/images/photos/1581091226825-a6a2a5aee158-800.webp"
-              srcset="assets/images/photos/1581091226825-a6a2a5aee158-480.webp 480w, assets/images/photos/1581091226825-a6a2a5aee158-800.webp 800w, assets/images/photos/1581091226825-a6a2a5aee158-1200.webp 1200w, assets/images/photos/1581091226825-a6a2a5aee158-1440.webp 1440w"
-              sizes="100vw" alt="Audit Fasilitas & Manufaktur Halal" class="w-full h-full object-cover"
-              fetchpriority="high" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-slate-950/75"></div>
-          </div>
-
-          <!-- Slide 2: Laboratorium Uji Halal ISO 17025 -->
-          <div class="hero-slide relative w-full h-full flex-shrink-0">
-            <img data-src="assets/images/hero/hero-1.webp" alt="Laboratorium Uji Halal ISO 17025"
-              class="w-full h-full object-cover" width="1280" height="853" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-slate-950/75"></div>
-          </div>
-
-          <!-- Slide 3: Audit Lapangan Manufaktur -->
-          <div class="hero-slide relative w-full h-full flex-shrink-0">
-            <img data-src="assets/images/hero/hero-2.webp" alt="Audit Lapangan Fasilitas Manufaktur"
-              class="w-full h-full object-cover" width="1280" height="854" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-slate-950/75"></div>
-          </div>
-
-          <!-- Slide 4: Standardisasi Bahan Baku & Mutu -->
-          <div class="hero-slide relative w-full h-full flex-shrink-0">
-            <img data-src="assets/images/hero/hero-3.webp" alt="Standardisasi Bahan Baku Pangan & Kosmetik"
-              class="w-full h-full object-cover" width="1280" height="773" decoding="async">
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-slate-950/75"></div>
+            <img src="assets/images/lph/lph-dpd-ri.webp" alt="Konsolidasi Ekosistem Halal LPH Gesid di Gedung DPD RI"
+              class="w-full h-full object-cover object-center" fetchpriority="high" decoding="async">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/65 to-slate-950/75"></div>
           </div>
 
         </div>
       </div>
 
-      <!-- Navigation Arrows (Circular Glass Dark Buttons) -->
-      <button id="heroPrevBtn" type="button" aria-label="Slide Sebelumnya"
-        class="absolute left-3 sm:left-6 lg:left-10 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-slate-900/60 hover:bg-slate-900/90 border border-white/20 text-white flex items-center justify-center transition-all duration-200 backdrop-blur-md shadow-xl hover:scale-105">
-        <i class="fa-solid fa-chevron-left text-sm sm:text-base"></i>
-      </button>
-      <button id="heroNextBtn" type="button" aria-label="Slide Selanjutnya"
-        class="absolute right-3 sm:right-6 lg:right-10 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-slate-900/60 hover:bg-slate-900/90 border border-white/20 text-white flex items-center justify-center transition-all duration-200 backdrop-blur-md shadow-xl hover:scale-105">
-        <i class="fa-solid fa-chevron-right text-sm sm:text-base"></i>
-      </button>
+      <!-- Navigation Arrows dipindah ke bagian bawah bersama indicator dots agar tidak menghalangi gambar -->
 
       <!-- Center Hero Content Overlay -->
       <div
@@ -302,8 +268,8 @@
 
       </div>
 
-      <!-- Slide Indicator Dots at Bottom of Hero -->
-      <div class="relative z-20 flex items-center justify-center gap-2 pb-5 pt-2" id="heroDotsContainer"></div>
+      <!-- Bottom spacing Hero (1 foto tunggal, tanpa tombol slider) -->
+      <div class="relative z-20 pb-5 pt-2"></div>
 
     </section>
 

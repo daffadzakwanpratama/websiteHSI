@@ -5,7 +5,7 @@
  */
 
 (function () {
-  const FALLBACK_IMAGE = 'assets/images/photos/1450101499163-c8848c66ca85-800.webp';
+  const FALLBACK_IMAGE = 'assets/images/lph/lph-dpd-ri.webp';
   const BLOCKED_SPAM_PATTERN =
     /\b(slot\s*gacor|maxwin|judol|judi\s*online|togel\s*online|sbobet|pragmatic\s*play|rtp\s*live|situs\s*gacor|bandar\s*togel|zeus\s*slot|mahjong\s*ways)\b/i;
 
@@ -115,10 +115,82 @@
     };
   }
 
-  function buildImageOnError(fallbackUrl, finalUrl) {
-    const safeFb1 = escapeHTML(fallbackUrl || FALLBACK_IMAGE);
-    const safeFb2 = escapeHTML(finalUrl || FALLBACK_IMAGE);
-    return `if(!this.dataset.fb1){this.dataset.fb1='1';this.src='${safeFb1}';}else if(!this.dataset.fb2){this.dataset.fb2='1';this.src='${safeFb2}';}`;
+  function injectSkeletonStyles() {
+    if (typeof document === 'undefined' || document.getElementById('gesid-img-skeleton-css')) return;
+    const style = document.createElement('style');
+    style.id = 'gesid-img-skeleton-css';
+    style.textContent = [
+      '@keyframes gesidImgShimmer {',
+      '  0% { background-position: -200% 0; }',
+      '  100% { background-position: 200% 0; }',
+      '}',
+      '.gesid-img-skeleton {',
+      '  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);',
+      '  background-size: 200% 100%;',
+      '  animation: gesidImgShimmer 1.4s ease-in-out infinite;',
+      '}',
+      '.gesid-img-fade {',
+      '  opacity: 0;',
+      '  transition: opacity 0.28s ease;',
+      '}',
+      '.gesid-img-fade.is-loaded {',
+      '  opacity: 1;',
+      '}'
+    ].join('\n');
+    document.head.appendChild(style);
+  }
+
+  injectSkeletonStyles();
+
+  function handleImageLoad(img) {
+    if (!img) return;
+    img.classList.add('is-loaded');
+    if (img.parentElement) {
+      img.parentElement.classList.remove('gesid-img-skeleton');
+    }
+  }
+
+  function handleImageError(img, fallbackUrl, directUrl) {
+    if (!img) return;
+    const step = parseInt(img.dataset.errStep || '0', 10);
+
+    if (step === 0 && fallbackUrl && img.src !== fallbackUrl) {
+      img.dataset.errStep = '1';
+      img.src = fallbackUrl;
+      return;
+    }
+    if (step <= 1 && directUrl && img.src !== directUrl) {
+      img.dataset.errStep = '2';
+      img.src = directUrl;
+      return;
+    }
+    if (step <= 2 && fallbackUrl) {
+      img.dataset.errStep = '3';
+      const retryBase = fallbackUrl;
+      const sep = retryBase.includes('?') ? '&' : '?';
+      setTimeout(function () {
+        if (img.isConnected && !img.classList.contains('is-loaded')) {
+          img.src = retryBase + sep + '_retry=' + Date.now();
+        }
+      }, 2200);
+      return;
+    }
+
+    // All retries failed: stop shimmer and leave a clean neutral frame (no unrelated photo swap)
+    if (img.parentElement) {
+      img.parentElement.classList.remove('gesid-img-skeleton');
+    }
+    img.style.opacity = '0';
+  }
+
+  function buildImageOnError(fallbackUrl, directUrl) {
+    const safeFb = escapeHTML(fallbackUrl || '');
+    const safeDirect = escapeHTML(directUrl || '');
+    return `window.GesidSheetCore && window.GesidSheetCore.handleImageError(this,'${safeFb}','${safeDirect}')`;
+  }
+
+  function buildImageOnLoad() {
+    return `window.GesidSheetCore && window.GesidSheetCore.handleImageLoad(this)`;
   }
 
   function parseCSV(text) {
@@ -209,6 +281,7 @@
 
   function fetchSheetObjects(url, cacheKey, onData) {
     const cached = getCache(cacheKey);
+    const cachedSerialized = cached && cached.length > 0 ? JSON.stringify(cached) : '';
     if (cached && cached.length > 0) {
       onData(cached);
     }
@@ -225,7 +298,9 @@
         const objects = rowsToObjects(parseCSV(csvText));
         if (objects.length > 0) {
           setCache(cacheKey, objects);
-          onData(objects);
+          if (JSON.stringify(objects) !== cachedSerialized) {
+            onData(objects);
+          }
         }
       })
       .catch(err => {
@@ -239,6 +314,9 @@
     hasSpam,
     isSafeIconClass,
     resolveImageUrl,
+    handleImageLoad,
+    handleImageError,
+    buildImageOnLoad,
     buildImageOnError,
     parseCSV,
     rowsToObjects,

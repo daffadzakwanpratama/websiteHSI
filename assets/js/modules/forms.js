@@ -39,6 +39,7 @@
 
   function displayValue(field) {
     if (field.tagName === 'SELECT') {
+      if (!field.value) return '';
       return field.options[field.selectedIndex] ? field.options[field.selectedIndex].text : '';
     }
     return field.value;
