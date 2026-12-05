@@ -80,26 +80,36 @@
     return items;
   }
 
+  function buildEmptyState(message, bgClass) {
+    return `
+      <div class="col-span-full rounded-2xl border border-slate-200 ${bgClass} p-6 sm:p-8 text-center">
+        <p class="text-sm font-medium text-slate-500">${message}</p>
+      </div>
+    `;
+  }
+
   function renderGaleriPage(items) {
     const kantorGrid = document.querySelector('#galeri-kantor [data-stagger]');
     if (kantorGrid) {
       const kantorItems = items.filter(i => i.bagian === 'kantor');
-      if (kantorItems.length > 0) {
-        kantorGrid.innerHTML = kantorItems.map(item => buildPortfolioCard(item, '', true)).join('');
-      }
+      kantorGrid.removeAttribute('aria-busy');
+      kantorGrid.innerHTML = kantorItems.length > 0
+        ? kantorItems.map(item => buildPortfolioCard(item, '', true)).join('')
+        : buildEmptyState('Dokumentasi fasilitas kantor akan segera tersedia.', 'bg-slate-50/70');
     }
 
     const aktivitasGrid = document.querySelector('#aktivitas-lapangan [data-stagger]');
     if (aktivitasGrid) {
       const aktivitasItems = items.filter(i => i.bagian === 'aktivitas');
-      if (aktivitasItems.length > 0) {
-        aktivitasGrid.innerHTML = aktivitasItems.map(item => buildPortfolioCard(item, '', true)).join('');
-      }
+      aktivitasGrid.removeAttribute('aria-busy');
+      aktivitasGrid.innerHTML = aktivitasItems.length > 0
+        ? aktivitasItems.map(item => buildPortfolioCard(item, '', true)).join('')
+        : buildEmptyState('Dokumentasi kegiatan akan segera tersedia.', 'bg-white');
     }
   }
 
   function applyGaleriData(items) {
-    if (!Array.isArray(items) || items.length === 0) return;
+    if (!Array.isArray(items)) return;
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => renderGaleriPage(items));
     } else {
@@ -195,7 +205,7 @@
   if (window.GesidSheetCore) {
     window.GesidSheetCore.fetchSheetObjects(GALERI_CSV_URL, CACHE_KEY, rows => {
       const mapped = mapGaleriRows(rows);
-      if (mapped.length > 0) applyGaleriData(mapped);
+      applyGaleriData(mapped);
     });
   }
 })();
