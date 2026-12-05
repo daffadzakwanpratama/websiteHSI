@@ -20,23 +20,38 @@
       .replace(/\//g, '&#x2F;');
   }
 
-  // Sanitize URL — hanya izinkan http/https, blokir javascript: dan data:
+  // Sanitize URL — hanya izinkan http/https/relative, blokir javascript:, vbscript:, dan data:
   function sanitizeURL(url) {
     if (typeof url !== 'string') return '#';
-    const trimmed = url.trim().toLowerCase();
-    if (trimmed.startsWith('javascript:') || trimmed.startsWith('data:') || trimmed.startsWith('vbscript:')) {
+    const normalized = url.replace(/[\u0000-\u0020]+/g, '').toLowerCase();
+    if (normalized.startsWith('javascript:') || normalized.startsWith('data:') || normalized.startsWith('vbscript:')) {
       return '#';
     }
-    return url;
+    return url.trim();
   }
 
-  // Safe innerHTML setter — strip tag script sebelum inject
+  // Safe innerHTML setter — blokir tag aktif, semua atribut event (on*), dan protokol berbahaya
   function safeSetHTML(el, html) {
     if (!el || typeof html !== 'string') return;
-    // Buat temporary container untuk sanitasi via DOMParser
     const doc = new DOMParser().parseFromString(html, 'text/html');
-    // Hapus semua elemen script & event handler attributes
-    doc.querySelectorAll('script, [onclick], [onload], [onerror], [onmouseover]').forEach(node => node.remove());
+    const blockedTags = 'script, iframe, object, embed, applet, form, input, button, textarea, select, meta, link, style, base, svg, math, template, noscript';
+    doc.body.querySelectorAll(blockedTags).forEach(node => node.remove());
+
+    doc.body.querySelectorAll('*').forEach(node => {
+      Array.from(node.attributes).forEach(attr => {
+        const name = attr.name.toLowerCase();
+        if (name.startsWith('on') || name === 'srcdoc' || name === 'formaction') {
+          node.removeAttribute(attr.name);
+          return;
+        }
+        if (name === 'href' || name === 'src' || name === 'xlink:href' || name === 'action') {
+          if (sanitizeURL(attr.value) === '#') {
+            node.setAttribute(attr.name, '#');
+          }
+        }
+      });
+    });
+
     el.innerHTML = doc.body.innerHTML;
   }
 

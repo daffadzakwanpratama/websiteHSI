@@ -22,6 +22,7 @@ website GESID/
 # Internal documents (tidak perlu publik)
 PRD.md
 Document/
+docs/
 
 # Environment & secrets (jika ada di masa depan)
 .env

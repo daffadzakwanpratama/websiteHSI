@@ -75,7 +75,7 @@ Options -Indexes -ExecCGI
 </FilesMatch>
 
 <IfModule mod_rewrite.c>
-  RewriteRule ^(\.git|node_modules|src|tools|Document)(/|$) - [F,L,NC]
+  RewriteRule ^(\.git|\.vscode|node_modules|src|tools|Document|docs)(/|$) - [F,L,NC]
   RewriteRule ^\.gitignore$ - [F,L]
 </IfModule>
 
