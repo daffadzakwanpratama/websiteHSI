@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lphgesidhalalindonesia.id/sitemap.xml
+Sitemap: https://lphgesidhalal.id/sitemap.xml

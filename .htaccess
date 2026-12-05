@@ -1,14 +1,14 @@
 # =============================================================================
 # GESID HALAL INDONESIA — APACHE SECURITY HARDENING (.htaccess)
-# Optimized for Hostinger Shared Hosting (Apache) — Domain: lphgesidhalalindonesia.id
+# Optimized for Hostinger Shared Hosting (Apache) — Domain: lphgesidhalal.id
 # =============================================================================
 
 # ── 1. CANONICAL DOMAIN & HTTPS ───────────────────────────────────────────────
 RewriteEngine On
 
-# Redirect www ke non-www pada domain resmi lphgesidhalalindonesia.id
-RewriteCond %{HTTP_HOST} ^www\.lphgesidhalalindonesia\.id$ [NC]
-RewriteRule ^ https://lphgesidhalalindonesia.id%{REQUEST_URI} [R=301,L]
+# Redirect www ke non-www pada domain resmi lphgesidhalal.id
+RewriteCond %{HTTP_HOST} ^www\.lphgesidhalal\.id$ [NC]
+RewriteRule ^ https://lphgesidhalal.id%{REQUEST_URI} [R=301,L]
 
 # Paksa HTTPS (kecuali localhost saat pengembangan)
 RewriteCond %{HTTPS} off
@@ -99,7 +99,7 @@ Options -Indexes -ExecCGI
 # ── 8. ANTI-HOTLINKING GAMBAR ─────────────────────────────────────────────────
 <IfModule mod_rewrite.c>
   RewriteCond %{HTTP_REFERER} !^$
-  RewriteCond %{HTTP_REFERER} !^https?://(www\.)?lphgesidhalalindonesia\.id [NC]
+  RewriteCond %{HTTP_REFERER} !^https?://(www\.)?lphgesidhalal\.id [NC]
   RewriteCond %{HTTP_REFERER} !^https?://(localhost|127\.0\.0\.1) [NC]
   RewriteCond %{HTTP_REFERER} !^https?://(www\.)?(google\.|bing\.) [NC]
   RewriteRule \.(jpg|jpeg|png|gif|webp|svg|ico)$ - [F,NC]
