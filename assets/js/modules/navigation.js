@@ -158,6 +158,8 @@
     const hasHeroImage = Boolean(heroSection);
     if (hasHeroImage) {
       header.classList.add('site-header--hero');
+    } else {
+      document.body.classList.add('has-fixed-header');
     }
 
     function onScroll() {
