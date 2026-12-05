@@ -31,28 +31,33 @@
     backdrop.addEventListener('click', close);
   }
 
+  function normalizePageKey(path) {
+    if (!path) return 'index';
+    const clean = path.split('#')[0].split('?')[0].replace(/^\/+|\/+$/g, '').split('/').pop() || '';
+    const withoutExt = clean.replace(/\.html$/i, '');
+    return withoutExt === '' || withoutExt === '.' ? 'index' : withoutExt;
+  }
+
   function initActiveNav() {
-    const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+    const currentKey = normalizePageKey(window.location.pathname);
     const pageMap = {
-      '': 'index.html',
-      '/': 'index.html',
-      'index.html': 'index.html',
-      'tentang-kami.html': 'tentang-kami.html',
-      'profil-visi-misi.html': 'tentang-kami.html',
-      'struktur-tim.html': 'tentang-kami.html',
-      'galeri.html': 'tentang-kami.html',
-      'layanan.html': 'layanan.html',
-      'detail-layanan.html': 'layanan.html', // Detail layanan maps to Layanan in main navbar
-      'berita.html': 'berita.html',
-      'detail-berita.html': 'berita.html', // Detail berita maps to Berita in main navbar
-      'kontak.html': 'kontak.html'
+      'index': 'index',
+      'tentang-kami': 'tentang-kami',
+      'profil-visi-misi': 'tentang-kami',
+      'struktur-tim': 'tentang-kami',
+      'galeri': 'tentang-kami',
+      'layanan': 'layanan',
+      'detail-layanan': 'layanan', // Detail layanan maps to Layanan in main navbar
+      'berita': 'berita',
+      'detail-berita': 'berita', // Detail berita maps to Berita in main navbar
+      'kontak': 'kontak'
     };
-    const activeTarget = pageMap[currentFile] || currentFile;
+    const activeTarget = pageMap[currentKey] || currentKey;
 
     // Desktop Nav Links
     document.querySelectorAll('.nav-link').forEach(link => {
-      const href = link.getAttribute('href');
-      if (href === activeTarget) {
+      const hrefKey = normalizePageKey(link.getAttribute('href'));
+      if (hrefKey === activeTarget) {
         link.classList.add('text-[#c89020]', 'font-semibold');
         link.classList.remove('text-slate-600', 'text-slate-700');
       } else {
@@ -64,8 +69,8 @@
 
     // Desktop Dropdown Sub-items
     document.querySelectorAll('.nav-dropdown-item').forEach(item => {
-      const href = item.getAttribute('href');
-      if (href === currentFile) {
+      const hrefKey = normalizePageKey(item.getAttribute('href'));
+      if (hrefKey === currentKey) {
         item.classList.add('active');
       } else {
         item.classList.remove('active');
@@ -74,8 +79,8 @@
 
     // Mobile Nav Links
     document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      const href = link.getAttribute('href') || link.getAttribute('data-nav-target');
-      if (href === activeTarget) {
+      const hrefKey = normalizePageKey(link.getAttribute('href') || link.getAttribute('data-nav-target'));
+      if (hrefKey === activeTarget) {
         link.classList.add('active');
       } else {
         link.classList.remove('active');
@@ -85,8 +90,8 @@
     // Mobile Dropdown Sub-items & Auto-expand when on About pages
     let isAboutSubpage = false;
     document.querySelectorAll('.mobile-subnav-link').forEach(item => {
-      const href = item.getAttribute('href');
-      if (href === currentFile) {
+      const hrefKey = normalizePageKey(item.getAttribute('href'));
+      if (hrefKey === currentKey) {
         item.classList.add('active');
         isAboutSubpage = true;
       } else {
@@ -94,7 +99,7 @@
       }
     });
 
-    if (isAboutSubpage || activeTarget === 'tentang-kami.html') {
+    if (isAboutSubpage || activeTarget === 'tentang-kami') {
       const content = document.getElementById('mobileDropdownContent');
       const chevron = document.getElementById('mobileDropdownChevron');
       content?.classList.remove('hidden');
