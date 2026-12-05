@@ -5,9 +5,11 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Build dependencies
+# Build dependencies (tetap ada di lokal, tidak di-push agar Hostinger mendeteksi sebagai static site)
 node_modules/
+package.json
 package-lock.json
+tools/
 
 # Build source (only compiled output is needed)
 src/
