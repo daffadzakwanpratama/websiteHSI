@@ -49,15 +49,49 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "Layanan Pemeriksaan & Pengujian Kehalalan Produk LPH GESID Halal Indonesia",
-    "provider": {
-      "@type": "Organization",
-      "name": "Gesid Halal Indonesia",
-      "url": "https://lphgesidhalal.id",
-      "logo": "https://lphgesidhalal.id/assets/images/logo.png"
-    },
-    "description": "Layanan pemeriksaan dan/atau pengujian kehalalan produk untuk 15 kategori produk dan jasa sesuai KMA No. 748 Tahun 2021 dan SNI ISO/IEC 17065:2012."
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "Layanan Pemeriksaan & Pengujian Kehalalan Produk LPH GESID Halal Indonesia",
+        "provider": {
+          "@type": "Organization",
+          "name": "Gesid Halal Indonesia",
+          "alternateName": ["LPH GESID", "lphgesid", "GESID Halal Center"],
+          "url": "https://lphgesidhalal.id/",
+          "logo": "https://lphgesidhalal.id/assets/images/logo.png"
+        },
+        "description": "Layanan pemeriksaan dan/atau pengujian kehalalan produk untuk 15 kategori produk dan jasa sesuai KMA No. 748 Tahun 2021 dan SNI ISO/IEC 17065:2012."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Apakah LPH GESID yang menerbitkan Sertifikat Halal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bukan. LPH GESID Halal Indonesia bertugas memeriksa dan menguji kehalalan produk Anda. Setelah pemeriksaan selesai, status halal ditetapkan oleh MUI dan Sertifikat Halal diterbitkan oleh BPJPH."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Berapa lama proses pemeriksaan halal di LPH GESID?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rata-rata proses pemeriksaan memakan waktu sekitar 3–5 minggu (35 hari kerja), tergantung kelengkapan dokumen usaha Anda dan apakah ada bahan yang perlu diuji di laboratorium."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bagaimana cara menghitung perkiraan biaya resmi pemeriksaan halal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Biaya pemeriksaan mengikuti tarif resmi dari pemerintah (BPJPH), menyesuaikan jenis produk, lokasi usaha, dan uji laboratorium bila diperlukan. Pelaku usaha dapat menghitung perkiraan biayanya melalui Kalkulator Tarif BPJPH."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
