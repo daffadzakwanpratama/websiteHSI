@@ -67,15 +67,16 @@
   function initServiceDetail() {
     const titleEl = document.getElementById('serviceTitle');
     const dynamicContent = document.getElementById('serviceDynamicContent');
-    const legacyContent = document.getElementById('legacyLphProfile');
-    if (!titleEl || !dynamicContent || !legacyContent) return;
+    if (!titleEl || !dynamicContent) return;
 
     const serviceKey = new URLSearchParams(window.location.search).get('service');
-    if (!serviceKey || serviceKey === 'lph') return;
+    if (!serviceKey || serviceKey === 'lph') {
+      window.location.replace('layanan.html');
+      return;
+    }
 
     const service = (window.GESID_SERVICES_DATA || {})[serviceKey];
     dynamicContent.classList.remove('hidden');
-    legacyContent.classList.add('hidden');
 
     const setText = (id, value) => {
       const element = document.getElementById(id);

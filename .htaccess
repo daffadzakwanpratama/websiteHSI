@@ -34,6 +34,10 @@
   RewriteRule \.(jpg|jpeg|png|gif|webp|svg|ico)$ - [F,NC]
 
   # ── 5. CLEAN URLs (HAPUS index.html & .html DARI ADDRESS BAR) ──────────────
+  # Redirect /detail-layanan tanpa parameter ?service=... ke /layanan
+  RewriteCond %{QUERY_STRING} ^(service=lph)?$ [NC]
+  RewriteRule ^detail-layanan(\.html)?/?$ /layanan [R=301,L,QSD]
+
   # Redirect /index.html -> / (hindari redirect loop dengan THE_REQUEST)
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
   RewriteRule ^index\.html$ / [R=301,L]
