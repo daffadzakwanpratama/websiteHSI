@@ -74,7 +74,7 @@
       <div class="relative flex items-center justify-between h-[72px]">
 
         <!-- Brand Logo Lockup -->
-        <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 flex-shrink-0 group z-10"
+        <a href="/" class="flex items-center gap-2.5 sm:gap-3 flex-shrink-0 group z-10"
           aria-label="Gesid Halal Indonesia">
           <img src="assets/images/logo-emblem.webp" alt="Gesid Halal Indonesia" width="138" height="180"
             class="h-10 sm:h-11 w-auto object-contain flex-shrink-0">
@@ -96,28 +96,28 @@
 
         <!-- Desktop Navigation (Centered) -->
         <nav class="hidden lg:flex items-center gap-5 sm:gap-6 absolute left-1/2 -translate-x-1/2">
-          <a href="index.html"
+          <a href="/"
             class="nav-link text-slate-700 hover:text-[#c89020] transition-colors duration-200">Beranda</a>
           <!-- Dropdown Tentang Kami -->
           <div class="nav-dropdown">
-            <a href="tentang-kami.html"
+            <a href="/tentang-kami"
               class="nav-link inline-flex items-center text-slate-700 hover:text-[#c89020] transition-colors duration-200">
               <span>Tentang Kami</span>
               <i class="fa-solid fa-chevron-down nav-dropdown-chevron" aria-hidden="true"></i>
             </a>
             <div class="nav-dropdown-menu">
               <div class="nav-dropdown-panel">
-                <a href="tentang-kami.html" class="nav-dropdown-item">Tentang Kami</a>
-                <a href="profil-visi-misi.html" class="nav-dropdown-item">Visi &amp; Misi</a>
-                <a href="struktur-tim.html" class="nav-dropdown-item">Struktur Tim</a>
-                <a href="galeri.html" class="nav-dropdown-item">Galeri</a>
+                <a href="/tentang-kami" class="nav-dropdown-item">Tentang Kami</a>
+                <a href="/profil-visi-misi" class="nav-dropdown-item">Visi &amp; Misi</a>
+                <a href="/struktur-tim" class="nav-dropdown-item">Struktur Tim</a>
+                <a href="/galeri" class="nav-dropdown-item">Galeri</a>
               </div>
             </div>
           </div>
-          <a href="layanan.html"
+          <a href="/layanan"
             class="nav-link text-slate-700 hover:text-[#c89020] transition-colors duration-200">Layanan</a>
-          <a href="berita.html" class="nav-link font-semibold text-[#c89020] transition-colors duration-200">Berita</a>
-          <a href="kontak.html"
+          <a href="/berita" class="nav-link font-semibold text-[#c89020] transition-colors duration-200">Berita</a>
+          <a href="/kontak"
             class="nav-link text-slate-700 hover:text-[#c89020] transition-colors duration-200">Kontak</a>
         </nav>
 
@@ -165,13 +165,13 @@
     </div>
     <nav class="flex-1 overflow-y-auto p-5">
       <div class="space-y-2">
-        <a href="index.html" class="mobile-nav-link">
+        <a href="/" class="mobile-nav-link">
           <span class="flex items-center"><i class="fa-solid fa-house nav-icon"></i><span>Beranda</span></span>
           <span class="active-dot"></span>
         </a>
         <!-- Mobile Dropdown Tentang Kami -->
         <div>
-          <button type="button" id="mobileDropdownBtn" data-nav-target="tentang-kami.html"
+          <button type="button" id="mobileDropdownBtn" data-nav-target="/tentang-kami"
             class="mobile-nav-link w-full text-left">
             <span class="flex items-center"><i class="fa-solid fa-building nav-icon"></i><span>Tentang
                 Kami</span></span>
@@ -179,21 +179,21 @@
               class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200"></i>
           </button>
           <div id="mobileDropdownContent" class="mobile-subnav-container hidden">
-            <a href="tentang-kami.html" class="mobile-subnav-link">Tentang Kami</a>
-            <a href="profil-visi-misi.html" class="mobile-subnav-link">Visi &amp; Misi</a>
-            <a href="struktur-tim.html" class="mobile-subnav-link">Struktur Tim</a>
-            <a href="galeri.html" class="mobile-subnav-link">Galeri</a>
+            <a href="/tentang-kami" class="mobile-subnav-link">Tentang Kami</a>
+            <a href="/profil-visi-misi" class="mobile-subnav-link">Visi &amp; Misi</a>
+            <a href="/struktur-tim" class="mobile-subnav-link">Struktur Tim</a>
+            <a href="/galeri" class="mobile-subnav-link">Galeri</a>
           </div>
         </div>
-        <a href="layanan.html" class="mobile-nav-link">
+        <a href="/layanan" class="mobile-nav-link">
           <span class="flex items-center"><i class="fa-solid fa-layer-group nav-icon"></i><span>Layanan</span></span>
           <span class="active-dot"></span>
         </a>
-        <a href="berita.html" class="mobile-nav-link active">
+        <a href="/berita" class="mobile-nav-link active">
           <span class="flex items-center"><i class="fa-solid fa-newspaper nav-icon"></i><span>Berita</span></span>
           <span class="active-dot"></span>
         </a>
-        <a href="kontak.html" class="mobile-nav-link">
+        <a href="/kontak" class="mobile-nav-link">
           <span class="flex items-center"><i class="fa-solid fa-envelope nav-icon"></i><span>Kontak</span></span>
           <span class="active-dot"></span>
         </a>
@@ -219,11 +219,11 @@
 
         <!-- Breadcrumb Navigation -->
         <nav class="flex items-center gap-2 text-xs text-slate-500 font-medium mb-6 flex-wrap" aria-label="Breadcrumb">
-          <a href="index.html" class="hover:text-[#c89020] transition-colors flex items-center gap-1">
+          <a href="/" class="hover:text-[#c89020] transition-colors flex items-center gap-1">
             <i class="fa-solid fa-house text-[10px]"></i> Beranda
           </a>
           <i class="fa-solid fa-chevron-right text-[9px] text-slate-300"></i>
-          <a href="berita.html" class="hover:text-[#c89020] transition-colors">Berita & Artikel</a>
+          <a href="/berita" class="hover:text-[#c89020] transition-colors">Berita & Artikel</a>
           <i class="fa-solid fa-chevron-right text-[9px] text-slate-300"></i>
           <span id="articleBreadcrumbTitle" class="text-slate-800 font-semibold truncate max-w-xs sm:max-w-md">Detail
             Berita</span>
@@ -417,7 +417,7 @@
                 Hindari risiko sanksi dan lengkapi manual SJPH Anda dengan pendampingan profesional dari Gesid Halal
                 Indonesia.
               </p>
-              <a href="kontak.html"
+              <a href="/kontak"
                 class="block text-center py-2.5 px-4 rounded-xl bg-white text-[#946310] font-bold text-xs hover:bg-amber-50 transition shadow-sm">
                 Ajukan Pendampingan Sekarang
               </a>
@@ -427,7 +427,7 @@
             <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="text-xs font-bold text-slate-900 uppercase tracking-widest">Artikel Terkait</h3>
-                <a href="berita.html" class="text-[11px] font-bold text-[#c89020] hover:underline">Lihat Semua</a>
+                <a href="/berita" class="text-[11px] font-bold text-[#c89020] hover:underline">Lihat Semua</a>
               </div>
               <div id="sidebarRelatedContainer" class="space-y-3">
                 <!-- Rendered dynamically -->
@@ -468,7 +468,7 @@
               Lanjut</span>
             <h2 class="text-2xl font-extrabold text-slate-900 font-serif">Artikel & Informasi Menarik Lainnya</h2>
           </div>
-          <a href="berita.html"
+          <a href="/berita"
             class="inline-flex items-center gap-1.5 text-xs font-bold text-[#c89020] hover:text-[#946310] transition-colors">
             Lihat Semua Berita <i class="fa-solid fa-arrow-right text-[10px]"></i>
           </a>
@@ -521,12 +521,12 @@
         <div class="md:col-span-3 space-y-3">
           <h4 class="text-xs font-bold text-white uppercase tracking-widest">Navigasi</h4>
           <ul class="space-y-2 text-sm">
-            <li><a href="index.html" class="text-slate-400 hover:text-[#e8a317] transition-colors">Beranda</a></li>
-            <li><a href="tentang-kami.html" class="text-slate-400 hover:text-[#e8a317] transition-colors">Tentang
+            <li><a href="/" class="text-slate-400 hover:text-[#e8a317] transition-colors">Beranda</a></li>
+            <li><a href="/tentang-kami" class="text-slate-400 hover:text-[#e8a317] transition-colors">Tentang
                 Kami</a></li>
-            <li><a href="layanan.html" class="text-slate-400 hover:text-[#e8a317] transition-colors">Layanan</a></li>
-            <li><a href="berita.html" class="text-slate-400 hover:text-[#e8a317] transition-colors">Berita</a></li>
-            <li><a href="kontak.html" class="text-slate-400 hover:text-[#e8a317] transition-colors">Kontak</a></li>
+            <li><a href="/layanan" class="text-slate-400 hover:text-[#e8a317] transition-colors">Layanan</a></li>
+            <li><a href="/berita" class="text-slate-400 hover:text-[#e8a317] transition-colors">Berita</a></li>
+            <li><a href="/kontak" class="text-slate-400 hover:text-[#e8a317] transition-colors">Kontak</a></li>
             <li><a href="https://bpjph.halal.go.id/kalkulator-biaya-sh" target="_blank" rel="noopener"
                 class="text-slate-400 hover:text-[#e8a317] transition-colors inline-flex items-center gap-1.5"><span>Kalkulator
                   Tarif BPJPH</span> <i
