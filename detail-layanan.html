@@ -10,6 +10,16 @@
   <meta name="keywords"
     content="detail layanan lph gesid, pemeriksaan halal, pengujian laboratorium halal iso 17025, pendampingan p3h, bimbingan teknis sjph, gesid halal indonesia">
   <link rel="canonical" href="https://lphgesidhalal.id/detail-layanan">
+  <script>
+    (function () {
+      var svc = new URLSearchParams(window.location.search).get('service');
+      if (svc && /^[a-z0-9-]+$/i.test(svc)) {
+        var clean = 'https://lphgesidhalal.id/detail-layanan?service=' + encodeURIComponent(svc.toLowerCase());
+        var c = document.querySelector('link[rel="canonical"]');
+        if (c) c.setAttribute('href', clean);
+      }
+    })();
+  </script>
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">

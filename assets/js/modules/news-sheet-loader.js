@@ -130,7 +130,7 @@
     grid.innerHTML = newsList
       .slice(0, 3)
       .map(item => `
-        <a href="detail-berita.html?id=${item.id}" class="group block">
+        <a href="/detail-berita?id=${item.id}" class="group block">
           <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 mb-3.5 gesid-img-skeleton">
             <img src="${esc(item.image)}"
               alt="${esc(item.title)}"
@@ -157,7 +157,7 @@
     grid.innerHTML = newsList
       .map(item => `
         <article class="article-card" data-kategori="${esc(item.category)}" data-title="${esc(item.title.toLowerCase())}">
-          <a href="detail-berita.html?id=${item.id}" class="group block">
+          <a href="/detail-berita?id=${item.id}" class="group block">
             <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 mb-3.5 gesid-img-skeleton">
               <img src="${esc(item.image)}"
                 alt="${esc(item.title)}"

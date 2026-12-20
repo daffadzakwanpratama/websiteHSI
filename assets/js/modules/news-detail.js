@@ -30,7 +30,7 @@
     if (metaDesc && article.summary) {
       metaDesc.setAttribute('content', article.summary);
     }
-    const articleUrl = new URL(`detail-berita.html?id=${article.id}`, document.querySelector('link[rel="canonical"]')?.href || window.location.href).href;
+    const articleUrl = `https://lphgesidhalal.id/detail-berita?id=${encodeURIComponent(article.id)}`;
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', articleUrl);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', articleUrl);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', article.title);
@@ -153,14 +153,14 @@
 
     const prevLink = document.getElementById('prevArticleLink');
     if (prevLink && prevArticle) {
-      prevLink.href = `detail-berita.html?id=${prevArticle.id}`;
+      prevLink.href = `/detail-berita?id=${prevArticle.id}`;
       const prevTitle = document.getElementById('prevArticleTitle');
       if (prevTitle) prevTitle.textContent = prevArticle.title;
     }
 
     const nextLink = document.getElementById('nextArticleLink');
     if (nextLink && nextArticle) {
-      nextLink.href = `detail-berita.html?id=${nextArticle.id}`;
+      nextLink.href = `/detail-berita?id=${nextArticle.id}`;
       const nextTitle = document.getElementById('nextArticleTitle');
       if (nextTitle) nextTitle.textContent = nextArticle.title;
     }
@@ -186,7 +186,7 @@
         : newsList.filter(n => n.id !== article.id).slice(0, 3);
 
       sidebarRelated.innerHTML = displayArticles.map(rel => `
-        <a href="detail-berita.html?id=${encodeURIComponent(rel.id)}" class="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200/80">
+        <a href="/detail-berita?id=${encodeURIComponent(rel.id)}" class="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200/80">
           <div class="w-16 h-16 rounded-lg overflow-hidden bg-slate-100 flex-shrink-0 relative aspect-square">
             <img src="${esc(rel.image)}" alt="${esc(rel.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
           </div>
@@ -209,7 +209,7 @@
       const candidates = newsList.filter(n => n.id !== article.id).slice(0, 4);
       bottomRelated.innerHTML = candidates.map(item => `
         <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover-lift flex flex-col h-full">
-          <a href="detail-berita.html?id=${encodeURIComponent(item.id)}" class="group flex flex-col h-full">
+          <a href="/detail-berita?id=${encodeURIComponent(item.id)}" class="group flex flex-col h-full">
             <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 flex-shrink-0">
               <img src="${esc(item.image)}" alt="${esc(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy">
               <span class="${esc(item.categoryBadgeClass)} absolute top-3 left-3 px-2.5 py-0.5 text-white text-[10px] font-bold rounded-md uppercase tracking-wide">

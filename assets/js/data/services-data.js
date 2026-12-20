@@ -139,7 +139,7 @@ window.GESID_SERVICES_DATA = {
         text: 'Daftar periksa (checklist) kelengkapan 8 dokumen syarat halal',
         link: {
           label: 'Lihat 8 dokumen →',
-          href: 'index.html#syarat-sertifikasi'
+          href: '/#syarat-sertifikasi'
         }
       },
       'Panduan praktis pendaftaran akun dan pemilihan LPH di SIHALAL',

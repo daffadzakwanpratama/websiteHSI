@@ -71,7 +71,7 @@
 
     const serviceKey = new URLSearchParams(window.location.search).get('service');
     if (!serviceKey || serviceKey === 'lph') {
-      window.location.replace('layanan.html');
+      window.location.replace('/layanan');
       return;
     }
 
@@ -154,7 +154,7 @@
     if (descriptionMeta) descriptionMeta.content = service.shortDesc;
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
-      const serviceUrl = new URL(`detail-layanan.html?service=${encodeURIComponent(serviceKey)}`, canonical.href).href;
+      const serviceUrl = `https://lphgesidhalal.id/detail-layanan?service=${encodeURIComponent(serviceKey)}`;
       canonical.setAttribute('href', serviceUrl);
       document.querySelector('meta[property="og:url"]')?.setAttribute('content', serviceUrl);
     }

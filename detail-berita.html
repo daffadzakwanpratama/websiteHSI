@@ -10,6 +10,16 @@
   <meta name="keywords"
     content="berita halal, regulasi bpjph, sertifikasi halal umkm, panduan sjph, gesid halal indonesia">
   <link rel="canonical" href="https://lphgesidhalal.id/detail-berita">
+  <script>
+    (function () {
+      var id = new URLSearchParams(window.location.search).get('id');
+      if (id && /^\d+$/.test(id)) {
+        var clean = 'https://lphgesidhalal.id/detail-berita?id=' + encodeURIComponent(id);
+        var c = document.querySelector('link[rel="canonical"]');
+        if (c) c.setAttribute('href', clean);
+      }
+    })();
+  </script>
 
   <!-- Open Graph -->
   <meta property="og:type" content="article">
