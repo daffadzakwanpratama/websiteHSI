@@ -17,7 +17,7 @@
 
     return `
       ${wrapperOpen}
-        <div class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs hover:border-[#c89020] transition-colors duration-200 flex flex-col h-full${revealClass}">
+        <div class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs hover:border-[#c89020] transition-colors duration-200 flex flex-col h-full gesid-card-enter${revealClass}">
           <div class="aspect-[16/10] overflow-hidden bg-slate-100 relative gesid-img-skeleton" style="cursor:zoom-in;" data-galeri-preview>
             <img src="${esc(item.image)}"
               alt="${esc(item.judul)}"
@@ -88,6 +88,16 @@
     `;
   }
 
+  function hydrateCachedImages(container) {
+    const core = window.GesidSheetCore;
+    if (!container || !core) return;
+    container.querySelectorAll('img.gesid-img-fade').forEach(img => {
+      if (img.complete && img.naturalWidth > 0) {
+        core.handleImageLoad(img);
+      }
+    });
+  }
+
   function renderGaleriPage(items) {
     const kantorGrid = document.querySelector('#galeri-kantor [data-stagger]');
     if (kantorGrid) {
@@ -95,7 +105,8 @@
       kantorGrid.removeAttribute('aria-busy');
       kantorGrid.innerHTML = kantorItems.length > 0
         ? kantorItems.map(item => buildPortfolioCard(item, '', true)).join('')
-        : buildEmptyState('Dokumentasi fasilitas kantor akan segera tersedia.', 'bg-slate-50/70');
+        : buildEmptyState('Dokumentasi akan segera tersedia.', 'bg-slate-50/70');
+      hydrateCachedImages(kantorGrid);
     }
 
     const aktivitasGrid = document.querySelector('#aktivitas-lapangan [data-stagger]');
@@ -104,7 +115,8 @@
       aktivitasGrid.removeAttribute('aria-busy');
       aktivitasGrid.innerHTML = aktivitasItems.length > 0
         ? aktivitasItems.map(item => buildPortfolioCard(item, '', true)).join('')
-        : buildEmptyState('Dokumentasi kegiatan akan segera tersedia.', 'bg-white');
+        : buildEmptyState('Dokumentasi akan segera tersedia.', 'bg-white');
+      hydrateCachedImages(aktivitasGrid);
     }
   }
 
@@ -203,9 +215,16 @@
   }
 
   if (window.GesidSheetCore) {
-    window.GesidSheetCore.fetchSheetObjects(GALERI_CSV_URL, CACHE_KEY, rows => {
-      const mapped = mapGaleriRows(rows);
-      applyGaleriData(mapped);
-    });
+    window.GesidSheetCore.fetchSheetObjects(
+      GALERI_CSV_URL,
+      CACHE_KEY,
+      rows => {
+        const mapped = mapGaleriRows(rows);
+        applyGaleriData(mapped);
+      },
+      () => {
+        applyGaleriData([]);
+      }
+    );
   }
 })();

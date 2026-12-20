@@ -52,9 +52,13 @@
   <style>
     @keyframes gesidImgShimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
     @keyframes gesidImgSpin{0%{transform:translate(-50%,-50%) rotate(0deg)}100%{transform:translate(-50%,-50%) rotate(360deg)}}
+    @keyframes gesidInlineSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    @keyframes gesidCardEnter{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
     .gesid-img-skeleton{position:relative;background:linear-gradient(90deg,#e2e8f0 25%,#f8fafc 50%,#e2e8f0 75%);background-size:200% 100%;animation:gesidImgShimmer 1.3s ease-in-out infinite}
     .gesid-img-skeleton::after{content:"";position:absolute;top:50%;left:50%;width:26px;height:26px;border-radius:9999px;border:2.5px solid rgba(200,144,32,.25);border-top-color:#c89020;animation:gesidImgSpin .75s linear infinite;pointer-events:none;z-index:1}
-    .gesid-text-skeleton{background:linear-gradient(90deg,#e2e8f0 25%,#f8fafc 50%,#e2e8f0 75%);background-size:200% 100%;animation:gesidImgShimmer 1.3s ease-in-out infinite;border-radius:6px}
+    .gesid-section-loader{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:12px;padding:40px 24px;border-radius:16px;border:1px dashed #cbd5e1;background:rgba(248,250,252,.75)}
+    .gesid-section-spinner{width:22px;height:22px;border-radius:9999px;border:2.5px solid rgba(200,144,32,.25);border-top-color:#c89020;animation:gesidInlineSpin .75s linear infinite;flex-shrink:0}
+    .gesid-card-enter{animation:gesidCardEnter .32s cubic-bezier(.22,1,.36,1) both}
   </style>
 
   <!-- Schema.org Structured Data -->
@@ -261,26 +265,9 @@
 
         <!-- Grid Foto Kantor (Diisi otomatis dari Google Sheets tab galeri, bagian=kantor) -->
         <div data-stagger="100" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy="true">
-          <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs flex flex-col">
-            <div class="aspect-[16/10] bg-slate-100 gesid-img-skeleton"></div>
-            <div class="p-4 sm:p-5 space-y-3">
-              <div class="h-4 w-3/4 gesid-text-skeleton"></div>
-              <div class="h-3 w-1/2 gesid-text-skeleton"></div>
-            </div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs flex flex-col">
-            <div class="aspect-[16/10] bg-slate-100 gesid-img-skeleton"></div>
-            <div class="p-4 sm:p-5 space-y-3">
-              <div class="h-4 w-2/3 gesid-text-skeleton"></div>
-              <div class="h-3 w-1/2 gesid-text-skeleton"></div>
-            </div>
-          </div>
-          <div class="hidden lg:flex bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs flex-col">
-            <div class="aspect-[16/10] bg-slate-100 gesid-img-skeleton"></div>
-            <div class="p-4 sm:p-5 space-y-3">
-              <div class="h-4 w-3/4 gesid-text-skeleton"></div>
-              <div class="h-3 w-1/2 gesid-text-skeleton"></div>
-            </div>
+          <div class="col-span-full gesid-section-loader" role="status" aria-live="polite">
+            <span class="gesid-section-spinner" aria-hidden="true"></span>
+            <span class="text-sm font-medium text-slate-500">Memuat dokumentasi...</span>
           </div>
         </div>
 
@@ -303,26 +290,9 @@
 
         <!-- Grid Kegiatan Lapangan (Diisi otomatis dari Google Sheets tab galeri, bagian=aktivitas) -->
         <div data-stagger="100" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy="true">
-          <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs flex flex-col">
-            <div class="aspect-[16/10] bg-slate-100 gesid-img-skeleton"></div>
-            <div class="p-4 sm:p-5 space-y-3">
-              <div class="h-4 w-3/4 gesid-text-skeleton"></div>
-              <div class="h-3 w-1/2 gesid-text-skeleton"></div>
-            </div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs flex flex-col">
-            <div class="aspect-[16/10] bg-slate-100 gesid-img-skeleton"></div>
-            <div class="p-4 sm:p-5 space-y-3">
-              <div class="h-4 w-2/3 gesid-text-skeleton"></div>
-              <div class="h-3 w-1/2 gesid-text-skeleton"></div>
-            </div>
-          </div>
-          <div class="hidden lg:flex bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs flex-col">
-            <div class="aspect-[16/10] bg-slate-100 gesid-img-skeleton"></div>
-            <div class="p-4 sm:p-5 space-y-3">
-              <div class="h-4 w-3/4 gesid-text-skeleton"></div>
-              <div class="h-3 w-1/2 gesid-text-skeleton"></div>
-            </div>
+          <div class="col-span-full gesid-section-loader bg-white" role="status" aria-live="polite">
+            <span class="gesid-section-spinner" aria-hidden="true"></span>
+            <span class="text-sm font-medium text-slate-500">Memuat dokumentasi...</span>
           </div>
         </div>
 
@@ -463,8 +433,8 @@
   <script src="assets/js/modules/navigation.js"></script>
   <script src="assets/js/modules/scroll-animations.js"></script>
   <script src="assets/js/modules/security.js"></script>
-  <script src="assets/js/modules/sheet-core.js?v=2"></script>
-  <script src="assets/js/modules/galeri-sheet-loader.js?v=2"></script>
+  <script src="assets/js/modules/sheet-core.js?v=3"></script>
+  <script src="assets/js/modules/galeri-sheet-loader.js?v=3"></script>
   <script src="assets/js/modules/analytics.js"></script>
   <script src="assets/js/main.js"></script>
 </body>

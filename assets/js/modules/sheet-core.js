@@ -298,7 +298,7 @@
     }
   }
 
-  function fetchSheetObjects(url, cacheKey, onData) {
+  function fetchSheetObjects(url, cacheKey, onData, onError) {
     const cached = getCache(cacheKey);
     const cachedSerialized = cached && cached.length > 0 ? JSON.stringify(cached) : '';
     if (cached && cached.length > 0) {
@@ -320,10 +320,15 @@
           if (JSON.stringify(objects) !== cachedSerialized) {
             onData(objects);
           }
+        } else if (!cached || cached.length === 0) {
+          onData([]);
         }
       })
       .catch(err => {
         console.warn(`[SheetCore] Menggunakan data lokal untuk ${cacheKey}:`, err.message);
+        if ((!cached || cached.length === 0) && typeof onError === 'function') {
+          onError(err);
+        }
       });
   }
 
